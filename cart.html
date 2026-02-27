@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agro Connect - Cart</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            background-color: green;
+            color: white;
+            padding: 15px;
+        }
+
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+        }
+
+        th {
+            background-color: lightgreen;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 2px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .remove-btn {
+            background-color: red;
+            color: white;
+        }
+
+        .qty-btn {
+            background-color: green;
+            color: white;
+        }
+
+        .clear-btn {
+            background-color: black;
+            color: white;
+            padding: 8px 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: blue;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Agro Connect - Cart</h1>
+
+<br>
+<a href="products.html">Back to Products</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Total (₹)</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody id="cartTable">
+    </tbody>
+</table>
+
+<h2 id="grandTotal"></h2>
+
+<button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let table = document.getElementById("cartTable");
+    let grandTotal = 0;
+    table.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        let total = item.price * item.quantity;
+        grandTotal += total;
+
+        table.innerHTML += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.price}</td>
+                <td>
+                    <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                    ${item.quantity}
+                    <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                </td>
+                <td>${total}</td>
+                <td>
+                    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("grandTotal").innerText = "Grand Total: ₹" + grandTotal;
+}
+
+function changeQty(index, change) {
+    let cart = JSON.parse(localStorage.getItem("cart"));
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart"));
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+function clearCart() {
+    localStorage.removeItem("cart");
+    loadCart();
+}
+
+loadCart();
+</script>
+
+</body>
+</html>
+
+
+
+

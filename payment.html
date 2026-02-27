@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Direct Farmer Payment</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            background: green;
+            color: white;
+            padding: 15px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: 30px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Direct Farmer Payment</h1>
+
+<div class="box">
+    <h3 id="productName"></h3>
+    <p id="farmerName"></p>
+    <p id="price"></p>
+    <p id="upi"></p>
+
+    <button onclick="payNow()">Pay Now</button>
+</div>
+
+<script>
+
+// Demo Product Data (Normally cart la irundhu varanum)
+let product = localStorage.getItem("selectedProduct");
+let price = localStorage.getItem("selectedPrice");
+let farmer = localStorage.getItem("selectedFarmer");
+
+// Farmer UPI Mapping
+let farmerUPI = {
+    "Ravi": "ravi@upi",
+    "Mohamed": "mohamed@upi",
+    "Suresh": "suresh@upi",
+    "Mani": "mani@upi"
+};
+
+document.getElementById("productName").innerText = "Product: " + product;
+document.getElementById("farmerName").innerText = "Farmer: " + farmer;
+document.getElementById("price").innerText = "Amount: ₹" + price;
+document.getElementById("upi").innerText = "Farmer UPI ID: " + farmerUPI[farmer];
+
+function payNow() {
+    alert("Payment Successful!\nAmount sent to " + farmer + " directly.");
+    localStorage.removeItem("selectedProduct");
+    localStorage.removeItem("selectedPrice");
+    localStorage.removeItem("selectedFarmer");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
+

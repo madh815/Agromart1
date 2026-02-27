@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agro Mart - Farmers Market</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background: green;
+            color: white;
+            padding: 15px;
+            margin: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Farmers Market - Direct Sale</h1>
+
+<div class="container">
+
+    <!-- Farmer 1 -->
+    <div class="card">
+        <img src="images/tomato.jpg">
+        <h3>Tomato</h3>
+        <p>Farmer: Ravi Kumar (Thanjavur)</p>
+        <p>Price: ₹30/kg</p>
+        <button onclick="addToCart('Tomato - Ravi',30)">Add to Cart</button>
+    </div>
+
+    <!-- Farmer 2 -->
+    <div class="card">
+        <img src="images/brinjal.jpg">
+        <h3>Brinjal</h3>
+        <p>Farmer: Mohamed Ali (Madurai)</p>
+        <p>Price: ₹15/kg</p>
+        <button onclick="addToCart('Brinjal - Mohamed',40)">Add to Cart</button>
+    </div>
+
+    <!-- Farmer 3 -->
+    <div class="card">
+        <img src="images/cabbage.jpg">
+        <h3>Cabbage</h3>
+        <p>Farmer: Suresh (Salem)</p>
+        <p>Price: ₹25/kg</p>
+        <button onclick="addToCart('Cabbage - Suresh',25)">Add to Cart</button>
+    </div>
+
+    <!-- Farmer 4 -->
+    <div class="card">
+        <img src="images/carrot.jpg">
+        <h3>Carrot</h3>
+        <p>Farmer: Mani (Ooty)</p>
+        <p>Price: ₹20/kg</p>
+        <button onclick="addToCart('Carrot - Mani',50)">Add to Cart</button>
+    </div> 
+
+</div>
+
+<script>
+function addToCart(product, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({product: product, price: price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product + " added to cart!");
+}
+</script>
+
+</body>
+</html>

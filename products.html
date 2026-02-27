@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vegetable Products</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background: green;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .top-btn {
+            margin: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Fresh Vegetables</h1>
+
+<button class="top-btn" onclick="goToCart()">Go To Cart 🛒</button>
+
+<div class="container">
+
+    <div class="card">
+        <img src="img.jpg">
+        <h3>Tomato</h3>
+        <p>₹30 / kg</p>
+        <button onclick="addToCart('Tomato',40)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="imag.jpg">
+        <h3>Brinjal</h3>
+        <p>₹15 / kg</p>
+        <button onclick="addToCart('Brinjal',35)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/cabbage.jpg">
+        <h3>Cabbage</h3>
+        <p>₹25 / kg</p>
+        <button onclick="addToCart('Cabbage',30)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/carrot.jpg">
+        <h3>Carrot</h3>
+        <p>₹20 / kg</p>
+        <button onclick="addToCart('Carrot',50)">Add to Cart</button>
+    </div>
+    <div class="card">
+        <img src="images/onion.jpg">
+        <h3>Onion</h3>
+        <p>₹25/kg</p>
+        <button onclick+="addToCart('Onion',25)">Add to Cart</button>
+    </div>
+
+</div>
+
+<script>
+function addToCart(name, price) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to cart successfully!");
+}
+
+function goToCart() {
+    window.location.href = "cart.html";
+}
+</script>
+
+</body>
+</html>
